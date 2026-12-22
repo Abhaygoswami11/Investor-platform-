@@ -1,0 +1,201 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Explore Opportunities — Investra</title>
+    <link rel="stylesheet" href="h1.css" />
+    <link rel="stylesheet" href="explore.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap nav">
+        <a class="brand" href="h1.html"
+          ><span class="brand-mark">i</span>investra</a
+        ><button class="menu-toggle" aria-label="Toggle navigation">☰</button>
+        <nav class="nav-links">
+          <a href="investors.html">For investors</a
+          ><a href="startups.html">For startups</a
+          ><a href="freelancers.html">For freelancers</a
+          ><a href="explore.html">Explore</a
+          ><a href="how-it-works.html">How it works</a
+          ><a href="dashboard.html">Dashboard</a>
+        </nav>
+        <div class="nav-actions">
+          <a class="login" href="login.html">Log in</a
+          ><button class="button button-small" data-open="join">
+            Join Investra ↗
+          </button>
+        </div>
+      </div>
+    </header>
+    <main>
+      <section class="market">
+        <div class="wrap">
+          <div class="market-top">
+            <div>
+              <div class="eyebrow">The open board</div>
+              <h2>Opportunity, both ways.</h2>
+            </div>
+            <p>
+              Real companies, clear asks, and people ready to make a thoughtful
+              next move.
+            </p>
+          </div>
+          <div class="market-controls">
+            <div class="tabs">
+              <button
+                class="tab"
+                role="tab"
+                aria-selected="true"
+                data-type="startups"
+              >
+                Startups raising</button
+              ><button
+                class="tab"
+                role="tab"
+                aria-selected="false"
+                data-type="freelancers"
+              >
+                Freelance work</button
+              ><button
+                class="tab"
+                role="tab"
+                aria-selected="false"
+                data-type="investors"
+              >
+                Investor network
+              </button>
+            </div>
+            <div class="filters">
+              <input
+                class="search-box"
+                id="search"
+                type="search"
+                placeholder="Search opportunities"
+              /><input
+                class="filter-select"
+                id="location"
+                type="search"
+                aria-label="Filter by location"
+                placeholder="Location"
+              /><select class="filter-select" id="industry">
+                <option value="all">All industries</option>
+                <option>Climate</option>
+                <option>Consumer</option>
+                <option>Technology</option>
+                <option>Health</option>
+                <option>Design</option></select
+              ><select
+                class="filter-select"
+                id="stage"
+                aria-label="Filter by funding stage"
+              >
+                <option value="">All stages</option>
+                <option value="pre-seed">Pre-seed</option>
+                <option value="seed">Seed</option>
+                <option value="series a">Series A</option></select
+              ><input
+                class="filter-select budget-filter"
+                id="min-budget"
+                type="number"
+                min="0"
+                step="1"
+                aria-label="Minimum budget"
+                placeholder="Min budget"
+              /><input
+                class="filter-select budget-filter"
+                id="max-budget"
+                type="number"
+                min="0"
+                step="1"
+                aria-label="Maximum budget"
+                placeholder="Max budget"
+              /><select
+                class="filter-select"
+                id="currency"
+                aria-label="Budget currency"
+              >
+                <option value="all">Any currency</option>
+                <option value="USD">USD</option>
+                <option value="GBP">GBP</option>
+                <option value="EUR">EUR</option>
+                <option value="INR">INR</option>
+              </select>
+            </div>
+          </div>
+          <div
+            class="listing-grid explore-listing-grid"
+            id="listings"
+            aria-live="polite"
+            aria-label="Opportunity listings"
+            tabindex="0"
+          ></div>
+          <div class="market-foot">
+            <span id="result-count">Showing opportunities</span
+            ><button class="text-link" data-open="join">Get matched →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-main">
+        <div class="footer-brand">
+          <a class="brand" href="h1.html"
+            ><span class="brand-mark">i</span>investra</a
+          >
+          <p>
+            A more considered way to fund, grow, and contribute to tomorrow’s
+            businesses.
+          </p>
+        </div>
+        <div class="footer-links">
+          <div class="footer-column">
+            <strong>Explore</strong><a href="investors.html">Investors</a
+            ><a href="startups.html">Startups</a
+            ><a href="freelancers.html">Freelancers</a>
+          </div>
+          <div class="footer-column">
+            <strong>Company</strong><a href="how-it-works.html">How it works</a
+            ><a href="#">About Investra</a>
+          </div>
+          <div class="footer-column">
+            <strong>Elsewhere</strong><a href="#">LinkedIn</a
+            ><a href="#">Instagram</a>
+          </div>
+        </div>
+      </div>
+      <div class="wrap footer-bottom">
+        <span>© 2025 Investra</span
+        ><span>Built for people building things.</span>
+      </div>
+    </footer>
+    <div class="modal-backdrop" id="modal-backdrop">
+      <div class="modal">
+        <button class="modal-close">×</button>
+        <div class="eyebrow">Make your next move</div>
+        <h2>Find your place at Investra.</h2>
+        <p class="modal-copy">Tell us a little about yourself.</p>
+        <form id="join-form">
+          <label class="form-field"
+            >I’m here as<select id="role" required>
+              <option value="">Choose your path</option>
+              <option>Investor</option>
+              <option>Startup founder</option>
+              <option>Freelancer</option>
+            </select></label
+          ><label class="form-field"
+            >Work email<input
+              type="email"
+              required
+              placeholder="you@company.com" /></label
+          ><button class="button" type="submit">Request an invitation ↗</button>
+          <p class="form-message" id="form-message">
+            Thanks — your interest is noted.
+          </p>
+        </form>
+      </div>
+    </div>
+    <script src="h1.js"></script>
+  </body>
+</html>

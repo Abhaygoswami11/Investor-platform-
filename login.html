@@ -1,0 +1,40 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Log in — Investra</title><link rel="stylesheet" href="h1.css"></head><body><header class="header"><div class="wrap nav"><a class="brand" href="h1.html"><span class="brand-mark">i</span>investra</a><button class="menu-toggle" aria-label="Toggle navigation">☰</button><nav class="nav-links"><a href="investors.html">For investors</a><a href="startups.html">For startups</a><a href="freelancers.html">For freelancers</a><a href="explore.html">Explore</a><a href="how-it-works.html">How it works</a><a href="dashboard.html">Dashboard</a></nav><div class="nav-actions"><a class="login" href="login.html">Log in</a><button class="button button-small" data-open="join">Join Investra ↗</button></div></div></header><main><div class="auth-wrap"><form class="auth-card" id="login-form"><div class="eyebrow">Welcome back</div><h1>Log in to Investra</h1><p>Continue to your opportunities and conversations.</p><label class="form-field">Email address<input name="email" type="email" autocomplete="email" required placeholder="you@company.com"></label><label class="form-field">Password<input name="password" type="password" autocomplete="current-password" required minlength="8" placeholder="••••••••"></label><button class="button" type="submit" style="width:100%;margin-top:20px">Log in →</button><p class="form-message" id="login-message" role="status"></p><button class="text-link" id="logout-button" type="button" hidden>Log out</button><p>New to Investra? <a href="signup.html"><strong>Create an account</strong></a></p></form></div></main><footer><div class="wrap footer-bottom"><span>© 2025 Investra</span><span>Built for people building things.</span></div></footer><script src="h1.js"></script><script>
+const loginForm=document.querySelector("#login-form");
+const loginMessage=document.querySelector("#login-message");
+const logoutButton=document.querySelector("#logout-button");
+loginForm.addEventListener("submit",async event=>{
+  event.preventDefault();
+  const submit=loginForm.querySelector('button[type="submit"]');
+  submit.disabled=true;
+  loginMessage.classList.remove("show");
+  try{
+    const response=await fetch("/api/login",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(loginForm)))});
+    const result=await response.json();
+    if(!response.ok)throw new Error(result.error||"Login failed.");
+    loginMessage.textContent=`Signed in as ${result.user.email} (${result.user.role}).`;
+    loginMessage.classList.add("show");
+    logoutButton.hidden=false;
+    loginForm.querySelector('[name="password"]').value="";
+    window.location.assign("h1.html");
+  }catch(error){
+    loginMessage.textContent=error instanceof Error?error.message:"Could not connect to the server.";
+    loginMessage.classList.add("show");
+  }finally{submit.disabled=false}
+});
+logoutButton.addEventListener("click",async()=>{
+  try{
+    const response=await fetch("/api/logout",{method:"POST"});
+    if(!response.ok)throw new Error("Logout failed.");
+    loginMessage.textContent="You have been logged out.";
+    loginMessage.classList.add("show");
+    logoutButton.hidden=true;
+  }catch(error){
+    loginMessage.textContent=error instanceof Error?error.message:"Could not connect to the server.";
+    loginMessage.classList.add("show");
+  }
+});
+fetch("/api/me").then(response=>{
+  if(!response.ok)return;
+  window.location.assign("h1.html");
+}).catch(error=>console.error("Could not check login status:",error));
+</script></body></html>

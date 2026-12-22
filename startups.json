@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Moss House",
+    "industry": "Climate",
+    "description": "Circular building materials for lower-carbon neighbourhoods.",
+    "meta": "Seed · $180k",
+    "location": "London"
+  },
+  {
+    "title": "Wildwood Foods",
+    "industry": "Consumer",
+    "description": "Plant-forward pantry staples made with regional ingredients.",
+    "meta": "Seed · $120k",
+    "location": "Austin"
+  },
+  {
+    "title": "Noma Health",
+    "industry": "Health",
+    "description": "A simpler care coordination platform for small clinics.",
+    "meta": "Pre-seed · $90k",
+    "location": "Berlin"
+  }
+]

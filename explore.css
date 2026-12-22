@@ -1,0 +1,55 @@
+.explore-listing-grid {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  padding: 4px 2px 18px;
+  scroll-snap-type: x mandatory;
+  scrollbar-color: var(--green) #dfe3db;
+  scrollbar-width: thin;
+}
+.explore-listing-grid .listing-card {
+  flex: 0 0 clamp(280px, 31vw, 360px);
+  scroll-snap-align: start;
+}
+.explore-listing-grid:focus-visible {
+  outline: 2px solid var(--green);
+  outline-offset: 4px;
+}
+.market .filters {
+  max-width: 72%;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+.market .filters #location {
+  width: 140px;
+}
+.market .filters .budget-filter {
+  width: 110px;
+}
+@media (max-width: 900px) {
+  .market-controls {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+  .market .filters {
+    max-width: 100%;
+    justify-content: flex-start;
+  }
+}
+@media (max-width: 600px) {
+  .explore-listing-grid .listing-card {
+    flex-basis: 85%;
+  }
+  .market .filters {
+    width: 100%;
+  }
+  .market .filters .search-box,
+  .market .filters #location,
+  .market .filters .budget-filter,
+  .market .filters .filter-select {
+    box-sizing: border-box;
+    flex: 1 1 130px;
+    width: auto;
+  }
+}

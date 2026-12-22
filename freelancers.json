@@ -1,0 +1,23 @@
+[
+  {
+    "title": "Brand designer",
+    "industry": "Design",
+    "description": "Create a distinctive identity for a climate-tech launch.",
+    "meta": "£3.5k · 3 weeks",
+    "location": "Remote"
+  },
+  {
+    "title": "Growth strategist",
+    "industry": "Consumer",
+    "description": "Build a focused launch plan for a direct-to-consumer brand.",
+    "meta": "£2.8k · 4 weeks",
+    "location": "Hybrid"
+  },
+  {
+    "title": "Full-stack engineer",
+    "industry": "Technology",
+    "description": "Ship the first version of a collaborative research product.",
+    "meta": "£5k · 6 weeks",
+    "location": "Remote"
+  }
+]

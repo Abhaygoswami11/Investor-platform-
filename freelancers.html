@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>For Freelancers — Investra</title>
+  <link rel="stylesheet" href="h1.css">
+  <link rel="stylesheet" href="freelancers.css">
+  <link rel="stylesheet" href="freelancer-availability.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="h1.html"><span class="brand-mark">i</span>investra</a>
+      <button class="menu-toggle" aria-label="Toggle navigation" aria-expanded="false">☰</button>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="investors.html">For investors</a>
+        <a href="startups.html">For startups</a>
+        <a href="freelancers.html">For freelancers</a>
+        <a href="explore.html">Explore</a>
+        <a href="how-it-works.html">How it works</a>
+        <a href="dashboard.html">Dashboard</a>
+      </nav>
+      <div class="nav-actions">
+        <a class="login" href="login.html">Log in</a>
+        <button class="button button-small" type="button" data-open="join">Join Investra ↗</button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="page-hero">
+      <div class="wrap page-hero-inner">
+        <div class="eyebrow">For freelancers</div>
+        <h1>Do work that leaves a mark.</h1>
+        <p>Find independent projects with clear briefs, fair budgets, thoughtful teams, and enough context to do your best work.</p>
+      </div>
+    </section>
+
+    <section class="wrap freelancer-discovery" aria-labelledby="freelancer-search-title">
+      <div class="freelancer-search-copy">
+        <div class="eyebrow">Find the right fit</div>
+        <h2 id="freelancer-search-title">Search freelancer skills and availability.</h2>
+        <p>Search by skill, see who can start by your target date, and compare the weekly hours they can take on.</p>
+      </div>
+      <form class="freelancer-filters" id="freelancer-filter-form">
+        <label class="form-field">Skills or keywords
+          <input id="freelancer-keyword" name="keyword" type="search" maxlength="100" placeholder="e.g. product design, research" autocomplete="off">
+        </label>
+        <label class="form-field">Availability
+          <select id="freelancer-status" name="status">
+            <option value="all">Any availability</option>
+            <option value="available">Taking projects</option>
+            <option value="busy">Limited capacity</option>
+            <option value="unavailable">Not taking projects</option>
+          </select>
+        </label>
+        <label class="form-field">Available by
+          <input id="freelancer-available-by" name="available_by" type="date">
+        </label>
+        <label class="form-field">Minimum weekly hours
+          <input id="freelancer-min-hours" name="min_hours" type="number" min="1" max="80" step="1" placeholder="Any capacity">
+        </label>
+        <button class="button" type="submit">Find freelancers <span aria-hidden="true">→</span></button>
+        <button class="freelancer-reset" id="freelancer-reset" type="button">Clear filters</button>
+      </form>
+      <p class="freelancer-feedback" id="freelancer-feedback" role="status" aria-live="polite"></p>
+      <div class="freelancer-results" id="freelancer-results" aria-live="polite">
+        <p class="freelancer-empty">Sign in to browse freelancer profiles.</p>
+      </div>
+    </section>
+
+    <section class="wrap content-section">
+      <div class="section-heading">
+        <div><div class="eyebrow">Work worth seeing</div><h2>Bring your craft<br>to the right table.</h2></div>
+        <p>Choose opportunities based on the brief, pace, impact, and people—not just a long list of keywords.</p>
+      </div>
+      <div class="feature-grid">
+        <article class="feature-card"><h3>Clear briefs</h3><p>Know the goals, scope, timing, and budget before you begin the conversation.</p></article>
+        <article class="feature-card"><h3>Useful teams</h3><p>Work directly with founders and operators who understand what good support looks like.</p></article>
+        <article class="feature-card"><h3>Fair terms</h3><p>Set expectations openly and agree on the details before work begins.</p></article>
+      </div>
+    </section>
+    <div class="wrap">
+      <section class="cta-band">
+        <div><h2>Your next meaningful project is here.</h2><p>Create a freelancer profile and browse open briefs.</p></div>
+        <button class="button" type="button" data-open="join">Browse opportunities ↗</button>
+      </section>
+    </div>
+  </main>
+  <footer>
+    <div class="wrap footer-main">
+      <div class="footer-brand"><a class="brand" href="h1.html"><span class="brand-mark">i</span>investra</a><p>A more considered way to fund, grow, and contribute to tomorrow’s businesses.</p></div>
+      <div class="footer-links">
+        <div class="footer-column"><strong>Explore</strong><a href="investors.html">Investors</a><a href="startups.html">Startups</a><a href="freelancers.html">Freelancers</a></div>
+        <div class="footer-column"><strong>Company</strong><a href="how-it-works.html">How it works</a><a href="#">About Investra</a></div>
+        <div class="footer-column"><strong>Elsewhere</strong><a href="#">LinkedIn</a><a href="#">Instagram</a></div>
+      </div>
+    </div>
+    <div class="wrap footer-bottom"><span>© 2025 Investra</span><span>Built for people building things.</span></div>
+  </footer>
+  <div class="modal-backdrop" id="modal-backdrop">
+    <div class="modal">
+      <button class="modal-close" type="button" aria-label="Close">×</button>
+      <div class="eyebrow">Make your next move</div>
+      <h2>Find your place at Investra.</h2>
+      <p class="modal-copy">Tell us a little about yourself.</p>
+      <form id="join-form">
+        <label class="form-field">I’m here as
+          <select id="role" required><option value="">Choose your path</option><option>Investor</option><option>Startup founder</option><option>Freelancer</option></select>
+        </label>
+        <label class="form-field">Work email<input type="email" required placeholder="you@company.com"></label>
+        <button class="button" type="submit">Request an invitation ↗</button>
+        <p class="form-message" id="form-message">Thanks — your interest is noted.</p>
+      </form>
+    </div>
+  </div>
+  <script src="h1.js"></script>
+  <script src="freelancers.js"></script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Create an Account — Investra</title>
+  <link rel="stylesheet" href="h1.css">
+</head>
+<body>
+  <header class="header">
+    <div class="wrap nav">
+      <a class="brand" href="h1.html"><span class="brand-mark">i</span>investra</a>
+      <div class="nav-actions">
+        <a class="login" href="login.html">Log in</a>
+        <a href="dashboard.html">Dashboard</a>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="auth-wrap">
+      <form class="auth-card" id="signup-form">
+        <div class="eyebrow">Join the community</div>
+        <h1>Create your account</h1>
+        <p>Set up an account to get started with Investra.</p>
+        <label class="form-field">I’m here as
+          <select name="role" required>
+            <option value="">Choose your path</option>
+            <option value="investor">Investor</option>
+            <option value="startup founder">Startup founder</option>
+            <option value="freelancer">Freelancer</option>
+          </select>
+        </label>
+        <label class="form-field">Email address
+          <input name="email" type="email" autocomplete="email" required placeholder="you@company.com">
+        </label>
+        <label class="form-field">Password
+          <input name="password" type="password" autocomplete="new-password" minlength="8" required placeholder="At least 8 characters">
+        </label>
+        <button class="button" type="submit" style="width:100%;margin-top:20px">Create account →</button>
+        <p class="form-message" id="signup-message" role="status"></p>
+        <p>Already have an account? <a href="login.html"><strong>Log in</strong></a></p>
+      </form>
+    </div>
+  </main>
+  <footer><div class="wrap footer-bottom"><span>© 2025 Investra</span><span>Built for people building things.</span></div></footer>
+  <script>
+    const form = document.querySelector("#signup-form");
+    const message = document.querySelector("#signup-message");
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const submit = form.querySelector('button[type="submit"]');
+      submit.disabled = true;
+      message.classList.remove("show");
+      try {
+        const response = await fetch("/api/register", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify(Object.fromEntries(new FormData(form)))
+        });
+        const result = await response.json();
+        if (!response.ok) throw new Error(result.error || "Account creation failed.");
+        message.textContent = `${result.message} Redirecting to login…`;
+        message.classList.add("show");
+        form.reset();
+        window.setTimeout(() => { window.location.href = "login.html"; }, 1200);
+      } catch (error) {
+        message.textContent = error instanceof Error ? error.message : "Could not connect to the server.";
+        message.classList.add("show");
+        submit.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>

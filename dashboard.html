@@ -1,0 +1,612 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Dashboard — Investra</title>
+    <link rel="stylesheet" href="h1.css" />
+    <link rel="stylesheet" href="dashboard.css" />
+    <link rel="stylesheet" href="platform.css" />
+  </head>
+  <body>
+    <header class="header">
+      <div class="wrap nav">
+        <a class="brand" href="h1.html"
+          ><span class="brand-mark">i</span>investra</a
+        >
+        <nav class="dashboard-nav" aria-label="Dashboard navigation">
+          <a href="dashboard.html" aria-current="page">Dashboard</a>
+          <a href="#profile">Profile</a>
+          <a href="#discover">Discover</a>
+          <a href="h1.html">Main site</a>
+          <button class="button button-small" id="logout-button" type="button">
+            Log out
+          </button>
+        </nav>
+      </div>
+    </header>
+    <main class="dashboard wrap">
+      <section class="dashboard-heading">
+        <div>
+          <div class="eyebrow">Your Investra workspace</div>
+          <h1 id="welcome-heading">Dashboard</h1>
+          <p id="account-summary" class="dashboard-muted">
+            Loading your account…
+          </p>
+        </div>
+        <a class="dashboard-home-link" href="h1.html">← Back to Investra</a>
+      </section>
+
+      <p
+        class="dashboard-message"
+        id="dashboard-message"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+      <section class="dashboard-stats" aria-label="Your activity">
+        <article class="dashboard-stat">
+          <span>Requests</span><strong id="request-total">—</strong>
+        </article>
+        <article class="dashboard-stat">
+          <span>Meetings</span><strong id="meeting-total">—</strong>
+        </article>
+        <article class="dashboard-stat">
+          <span>Awaiting your response</span
+          ><strong id="response-total">—</strong>
+        </article>
+      </section>
+
+      <section class="dashboard-panel" id="profile">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Your public presence</div>
+            <h2>Profile</h2>
+          </div>
+          <span class="status-pill" id="profile-verification-badge"
+            >Unverified</span
+          >
+        </div>
+        <p class="dashboard-muted">
+          Help the right people understand what you do and what you’re looking
+          for.
+        </p>
+        <form
+          class="dashboard-form dashboard-profile-form platform-form"
+          id="profile-form"
+        >
+          <label class="form-field"
+            >Display name
+            <input
+              name="display_name"
+              maxlength="80"
+              autocomplete="name"
+              placeholder="Your name"
+            />
+          </label>
+          <label class="form-field"
+            >Organization
+            <input
+              name="organization"
+              maxlength="120"
+              placeholder="Company or studio"
+            />
+          </label>
+          <label class="form-field"
+            >Location
+            <input
+              name="location"
+              maxlength="120"
+              placeholder="City, country or remote"
+            />
+          </label>
+          <label class="form-field"
+            >Industries and interests
+            <input
+              name="industries"
+              maxlength="250"
+              placeholder="Climate, health, consumer"
+            />
+          </label>
+          <label class="form-field"
+            >Skills
+            <input
+              name="skills"
+              maxlength="1000"
+              placeholder="Design, research, engineering"
+            />
+          </label>
+          <label class="form-field"
+            >Website
+            <input
+              name="website"
+              type="url"
+              maxlength="250"
+              placeholder="https://example.com"
+            />
+          </label>
+          <label class="form-field"
+            >LinkedIn
+            <input
+              name="linkedin"
+              type="url"
+              maxlength="250"
+              placeholder="https://linkedin.com/in/you"
+            />
+          </label>
+          <label class="form-field"
+            >About you
+            <textarea
+              name="bio"
+              rows="3"
+              maxlength="1200"
+              placeholder="What are you building or looking for?"
+            ></textarea>
+          </label>
+          <button class="button" type="submit">Save profile</button>
+          <p class="form-feedback" id="profile-feedback" role="status"></p>
+        </form>
+      </section>
+
+      <section class="dashboard-panel" id="discover">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Curated for you</div>
+            <h2>Recommended opportunities</h2>
+          </div>
+        </div>
+        <p class="dashboard-muted">
+          Suggestions use your profile, interests, and account type. Update your
+          profile to improve the matches.
+        </p>
+        <div
+          class="platform-card-grid"
+          id="recommendation-list"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Keep track</div>
+            <h2>Saved opportunities</h2>
+          </div>
+        </div>
+        <div
+          class="platform-card-grid"
+          id="saved-opportunity-list"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Stay in the loop</div>
+            <h2>Notifications</h2>
+          </div>
+          <button class="text-link" id="mark-notifications-read" type="button">
+            Mark all read
+          </button>
+        </div>
+        <div
+          class="dashboard-list"
+          id="notification-list"
+          aria-live="polite"
+        ></div>
+        <p class="form-feedback" id="notification-feedback" role="status"></p>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">After you connect</div>
+            <h2>Private messages</h2>
+          </div>
+          <button class="text-link" id="refresh-messages" type="button">
+            Refresh
+          </button>
+        </div>
+        <p class="dashboard-muted">
+          Messaging is available after a connection request is accepted.
+        </p>
+        <label class="form-field platform-contact-select"
+          >Conversation
+          <select id="message-partner">
+            <option value="">No accepted connections yet</option>
+          </select>
+        </label>
+        <div class="message-thread" id="message-list" aria-live="polite"></div>
+        <form class="dashboard-form platform-message-form" id="message-form">
+          <label class="form-field"
+            >Message
+            <textarea
+              name="message"
+              rows="2"
+              maxlength="4000"
+              required
+              placeholder="Write a private message"
+            ></textarea>
+          </label>
+          <button class="button" type="submit">Send message</button>
+          <p class="form-feedback" id="message-feedback" role="status"></p>
+        </form>
+      </section>
+
+      <section class="dashboard-panel">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Meet the community</div>
+            <h2>People</h2>
+          </div>
+        </div>
+        <form class="platform-search" id="profile-search-form">
+          <label class="form-field"
+            >Search by name, skill, company, or location
+            <input
+              name="q"
+              maxlength="100"
+              type="search"
+              placeholder="Try “climate” or “product design”"
+            />
+          </label>
+          <label class="form-field"
+            >Account type
+            <select name="role">
+              <option value="all">Everyone</option>
+              <option value="investor">Investors</option>
+              <option value="startup founder">Startup founders</option>
+              <option value="freelancer">Freelancers</option>
+            </select>
+          </label>
+          <button class="button" type="submit">Search people</button>
+        </form>
+        <p class="form-feedback" id="directory-feedback" role="status"></p>
+        <div
+          class="platform-card-grid"
+          id="profile-directory"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section class="dashboard-panel" id="verification">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Build trust</div>
+            <h2>Profile verification</h2>
+          </div>
+        </div>
+        <p class="dashboard-muted" id="verification-copy">
+          Request a review from the site moderator. Verification is reviewed
+          manually.
+        </p>
+        <form
+          class="dashboard-form platform-inline-form"
+          id="verification-form"
+        >
+          <label class="form-field"
+            >Context for your request
+            <input
+              name="note"
+              maxlength="1000"
+              placeholder="Share how others can verify your professional identity"
+            />
+          </label>
+          <button class="button" type="submit">Request verification</button>
+          <p class="form-feedback" id="verification-feedback" role="status"></p>
+        </form>
+      </section>
+
+      <section class="dashboard-panel" id="deal-room-panel" hidden>
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Founder workspace</div>
+            <h2>Startup deal room</h2>
+          </div>
+        </div>
+        <p class="dashboard-muted">
+          Share a short public overview. Detailed business information is
+          visible only to you and users with an accepted connection.
+        </p>
+        <form class="dashboard-form platform-form" id="deal-room-form">
+          <label class="form-field"
+            >Public summary
+            <textarea
+              name="public_summary"
+              rows="3"
+              maxlength="1000"
+              required
+              placeholder="What problem are you solving?"
+            ></textarea>
+          </label>
+          <label class="form-field"
+            >Business model
+            <textarea
+              name="business_model"
+              rows="2"
+              maxlength="1500"
+              placeholder="How does the business create value?"
+            ></textarea>
+          </label>
+          <label class="form-field"
+            >Traction
+            <textarea
+              name="traction"
+              rows="2"
+              maxlength="1500"
+              placeholder="Milestones, customers, or progress"
+            ></textarea>
+          </label>
+          <label class="form-field"
+            >Funding stage
+            <input
+              name="funding_stage"
+              maxlength="80"
+              placeholder="Pre-seed, seed, Series A"
+            />
+          </label>
+          <label class="form-field"
+            >Funding goal
+            <input
+              name="funding_goal"
+              maxlength="120"
+              placeholder="Amount and currency"
+            />
+          </label>
+          <button class="button" type="submit">Save deal room</button>
+          <p class="form-feedback" id="deal-room-feedback" role="status"></p>
+        </form>
+      </section>
+
+      <section class="dashboard-panel" id="deal-room-directory">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Founder opportunities</div>
+            <h2>Startup deal rooms</h2>
+          </div>
+        </div>
+        <p class="dashboard-muted">
+          Connect with a founder to unlock private deal-room details.
+        </p>
+        <div
+          class="platform-card-grid"
+          id="deal-room-list"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section class="dashboard-panel" id="moderation-panel" hidden>
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Moderator tools</div>
+            <h2>Review queue</h2>
+          </div>
+        </div>
+        <div
+          class="platform-card-grid"
+          id="moderation-list"
+          aria-live="polite"
+        ></div>
+        <p class="form-feedback" id="moderation-feedback" role="status"></p>
+      </section>
+
+      <div class="dashboard-columns">
+        <section class="dashboard-panel">
+          <div class="dashboard-panel-heading">
+            <div>
+              <div class="eyebrow">Connect</div>
+              <h2>Requests</h2>
+            </div>
+          </div>
+          <form id="request-form" class="dashboard-form">
+            <label class="form-field"
+              >Recipient email
+              <input
+                name="email"
+                type="email"
+                required
+                placeholder="person@company.com"
+              />
+            </label>
+            <label class="form-field"
+              >Request title
+              <input
+                name="title"
+                maxlength="120"
+                required
+                placeholder="Discuss a potential collaboration"
+              />
+            </label>
+            <label class="form-field"
+              >Message
+              <textarea
+                name="message"
+                rows="3"
+                maxlength="2000"
+                placeholder="Add context for your request"
+              ></textarea>
+            </label>
+            <button class="button" type="submit">Send request</button>
+            <p class="form-feedback" id="request-feedback" role="status"></p>
+          </form>
+          <div
+            id="request-list"
+            class="dashboard-list"
+            aria-live="polite"
+          ></div>
+        </section>
+
+        <section class="dashboard-panel">
+          <div class="dashboard-panel-heading">
+            <div>
+              <div class="eyebrow">Get together</div>
+              <h2>Meetings</h2>
+            </div>
+          </div>
+          <form id="meeting-form" class="dashboard-form">
+            <label class="form-field"
+              >Invitee email
+              <input
+                name="email"
+                type="email"
+                required
+                placeholder="person@company.com"
+              />
+            </label>
+            <label class="form-field"
+              >Date and time
+              <input name="scheduled_at" type="datetime-local" required />
+            </label>
+            <label class="form-field"
+              >Meeting purpose
+              <input
+                name="purpose"
+                maxlength="200"
+                required
+                placeholder="Intro call, project discussion…"
+              />
+            </label>
+            <button class="button" type="submit">Propose meeting</button>
+            <p class="form-feedback" id="meeting-feedback" role="status"></p>
+          </form>
+          <div
+            id="meeting-list"
+            class="dashboard-list"
+            aria-live="polite"
+          ></div>
+        </section>
+      </div>
+
+      <section class="dashboard-panel role-panel" id="investor-panel">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Investor workspace</div>
+            <h2>Investment demand</h2>
+          </div>
+        </div>
+        <p class="dashboard-muted">
+          Investors can share the industries, stages, and ticket sizes they’re
+          looking for.
+        </p>
+        <form
+          id="investor-form"
+          class="dashboard-form dashboard-profile-form"
+          hidden
+        >
+          <label class="form-field"
+            >Industries
+            <input
+              name="industries"
+              maxlength="250"
+              placeholder="Climate, health, consumer"
+            />
+          </label>
+          <label class="form-field"
+            >Funding stage
+            <input
+              name="funding_stage"
+              maxlength="80"
+              placeholder="Pre-seed, seed, Series A"
+            />
+          </label>
+          <label class="form-field"
+            >Minimum ticket
+            <input
+              name="min_ticket"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="Optional"
+            />
+          </label>
+          <label class="form-field"
+            >Maximum ticket
+            <input
+              name="max_ticket"
+              type="number"
+              min="0"
+              step="1"
+              placeholder="Optional"
+            />
+          </label>
+          <button class="button" type="submit">Save demand</button>
+          <p class="form-feedback" id="investor-feedback" role="status"></p>
+        </form>
+        <h3 class="dashboard-subheading">Investor demand board</h3>
+        <div
+          id="investor-demand-list"
+          class="profile-board"
+          aria-live="polite"
+        ></div>
+      </section>
+
+      <section class="dashboard-panel role-panel" id="freelancer-panel">
+        <div class="dashboard-panel-heading">
+          <div>
+            <div class="eyebrow">Freelancer workspace</div>
+            <h2>Working status</h2>
+          </div>
+        </div>
+        <p class="dashboard-muted">
+          Share whether you’re taking projects, when you can start, and how much
+          weekly capacity you have.
+        </p>
+        <form
+          id="freelancer-form"
+          class="dashboard-form dashboard-profile-form"
+          hidden
+        >
+          <label class="form-field"
+            >Availability
+            <select name="work_status" required>
+              <option value="available">Taking projects</option>
+              <option value="busy">Limited capacity</option>
+              <option value="unavailable">Not taking projects</option>
+            </select>
+          </label>
+          <label class="form-field"
+            >Available from
+            <input name="available_from" type="date" />
+          </label>
+          <label class="form-field"
+            >Weekly capacity (hours)
+            <input
+              name="hours_per_week"
+              type="number"
+              min="1"
+              max="80"
+              step="1"
+              placeholder="Optional"
+            />
+          </label>
+          <label class="form-field"
+            >Skills and services
+            <textarea
+              name="skills"
+              rows="2"
+              maxlength="1000"
+              placeholder="Product design, research, engineering…"
+            ></textarea>
+          </label>
+          <button class="button" type="submit">Update status</button>
+          <p class="form-feedback" id="freelancer-feedback" role="status"></p>
+        </form>
+        <h3 class="dashboard-subheading">Freelancer availability board</h3>
+        <div
+          id="freelancer-status-list"
+          class="profile-board"
+          aria-live="polite"
+        ></div>
+      </section>
+    </main>
+    <footer>
+      <div class="wrap footer-bottom">
+        <span>© 2026 Investra</span
+        ><span>Built for people building things.</span>
+      </div>
+    </footer>
+    <script src="dashboard.js"></script>
+    <script src="features.js"></script>
+  </body>
+</html>

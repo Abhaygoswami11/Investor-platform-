@@ -1,0 +1,109 @@
+{
+  "users": [
+    {
+      "key": "investor",
+      "email": "demo-investor@example.test",
+      "role": "investor"
+    },
+    {
+      "key": "founder",
+      "email": "demo-founder@example.test",
+      "role": "startup founder"
+    },
+    {
+      "key": "freelancer",
+      "email": "demo-freelancer@example.test",
+      "role": "freelancer"
+    },
+    {
+      "key": "freelancer_two",
+      "email": "demo-freelancer-2@example.test",
+      "role": "freelancer"
+    }
+  ],
+  "requests": [
+    {
+      "sender": "founder",
+      "recipient": "investor",
+      "title": "Seed round introduction",
+      "message": "We are raising a seed round for our climate-friendly packaging startup.",
+      "status": "accepted"
+    },
+    {
+      "sender": "freelancer",
+      "recipient": "founder",
+      "title": "Product design collaboration",
+      "message": "I would love to help shape the first customer onboarding flow.",
+      "status": "pending"
+    },
+    {
+      "sender": "investor",
+      "recipient": "freelancer",
+      "title": "Portfolio website refresh",
+      "message": "Are you available to discuss a small design project?",
+      "status": "pending"
+    },
+    {
+      "sender": "freelancer_two",
+      "recipient": "investor",
+      "title": "Research support",
+      "message": "I can help with customer interviews for your portfolio companies.",
+      "status": "declined"
+    }
+  ],
+  "meetings": [
+    {
+      "organizer": "founder",
+      "invitee": "investor",
+      "purpose": "Seed round introduction",
+      "scheduled_at": "2026-12-08T10:00",
+      "status": "accepted"
+    },
+    {
+      "organizer": "investor",
+      "invitee": "freelancer",
+      "purpose": "Discuss design collaboration",
+      "scheduled_at": "2026-12-10T14:30",
+      "status": "pending"
+    },
+    {
+      "organizer": "freelancer",
+      "invitee": "founder",
+      "purpose": "Project kickoff",
+      "scheduled_at": "2026-12-12T09:30",
+      "status": "pending"
+    },
+    {
+      "organizer": "freelancer_two",
+      "invitee": "investor",
+      "purpose": "Research project scope",
+      "scheduled_at": "2026-11-28T11:00",
+      "status": "declined"
+    }
+  ],
+  "investor_demands": [
+    {
+      "user": "investor",
+      "industries": "Climate, Consumer",
+      "funding_stage": "Pre-seed, Seed",
+      "min_ticket": 10000,
+      "max_ticket": 75000
+    }
+  ],
+  "freelancer_profiles": [
+    {
+      "user": "freelancer",
+      "work_status": "available",
+      "available_from": null,
+      "hours_per_week": 25,
+      "skills": "Product design, user research, prototyping"
+    },
+    {
+      "user": "freelancer_two",
+      "work_status": "busy",
+      "available_from": "2026-12-15",
+      "hours_per_week": 10,
+      "skills": "Full-stack engineering, data visualization"
+    }
+  ]
+}

@@ -1,0 +1,232 @@
+.platform-card-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.platform-card {
+  min-width: 0;
+  padding: 16px;
+  background: #f7f7f2;
+  border: 1px solid var(--line);
+}
+
+.platform-card h3 {
+  margin: 8px 0;
+  font-family: Georgia, serif;
+  font-size: 20px;
+}
+
+.platform-card p {
+  margin: 7px 0;
+  color: var(--muted);
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+.platform-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.platform-card-actions button,
+.platform-card-actions a {
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  padding: 8px 10px;
+  cursor: pointer;
+  font: inherit;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.platform-card-actions button:hover,
+.platform-card-actions a:hover {
+  background: #eceee9;
+}
+
+.platform-form {
+  margin-top: 8px;
+}
+
+.platform-form .form-field {
+  margin-top: 0;
+}
+
+.platform-form .form-feedback {
+  grid-column: 1 / -1;
+}
+
+.platform-search {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(180px, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+  margin-top: 18px;
+}
+
+.platform-search .form-field,
+.platform-contact-select {
+  margin: 0;
+}
+
+.platform-search input,
+.platform-search select,
+.platform-contact-select select,
+.platform-inline-form input,
+.platform-message-form textarea {
+  box-sizing: border-box;
+  width: 100%;
+  padding: 11px;
+  border: 1px solid var(--line);
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+.platform-search .button,
+.platform-inline-form .button,
+.platform-message-form .button {
+  justify-self: start;
+  padding: 11px 15px;
+}
+
+.platform-contact-select {
+  display: block;
+  max-width: 420px;
+  margin: 18px 0 12px;
+}
+
+.message-thread {
+  display: grid;
+  gap: 8px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 12px;
+  background: #f7f7f2;
+  border: 1px solid var(--line);
+}
+
+.thread-message {
+  max-width: 82%;
+  padding: 10px 12px;
+  background: white;
+  border: 1px solid var(--line);
+  overflow-wrap: anywhere;
+}
+
+.thread-message.mine {
+  justify-self: end;
+  background: #e8eadf;
+}
+
+.thread-message p {
+  margin: 0 0 5px;
+  white-space: pre-wrap;
+}
+
+.thread-message time,
+.platform-date {
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.platform-message-form {
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.platform-message-form .form-feedback {
+  grid-column: 1 / -1;
+}
+
+.platform-notification {
+  border-top: 1px solid var(--line);
+  padding: 13px 10px;
+}
+
+.platform-notification.unread {
+  background: #f7f7f2;
+}
+
+.platform-notification p {
+  margin: 0 0 5px;
+  font-size: 13px;
+}
+
+.platform-notification a {
+  color: var(--green);
+  font-weight: 700;
+}
+
+.platform-inline-form {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: end;
+  gap: 12px;
+}
+
+.platform-inline-form .form-feedback {
+  grid-column: 1 / -1;
+}
+
+.platform-verified {
+  background: #e3efdf;
+  color: #3c6940;
+}
+
+.platform-pending {
+  background: #f5ebd7;
+  color: #79591e;
+}
+
+.platform-rejected {
+  background: #f4e3e1;
+  color: #8a4540;
+}
+
+.platform-detail {
+  padding: 10px;
+  border-left: 2px solid var(--green);
+  background: white;
+}
+
+@media (max-width: 800px) {
+  .platform-card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .platform-search {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .platform-search .button {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (max-width: 560px) {
+  .platform-card-grid,
+  .platform-search,
+  .platform-inline-form,
+  .platform-message-form {
+    grid-template-columns: 1fr;
+  }
+
+  .platform-search .button,
+  .platform-message-form .form-feedback,
+  .platform-inline-form .form-feedback {
+    grid-column: auto;
+  }
+
+  .platform-card-actions button,
+  .platform-card-actions a {
+    flex: 1 1 100%;
+    text-align: center;
+  }
+}
